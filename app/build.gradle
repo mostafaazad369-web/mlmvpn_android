@@ -18,6 +18,11 @@ android {
             manifest.srcFile 'src/dns/AndroidManifest.xml'
             res.srcDirs = ['src/dns/res']
         }
+        // Exclude legacy debug-only VPN sources from this DNS-only app.
+        debug {
+            java.setSrcDirs([])
+            res.setSrcDirs([])
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
