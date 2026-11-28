@@ -86,7 +86,7 @@ class MainActivity : Activity() {
             Toast.makeText(this, "Private DNS به Android 9 یا بالاتر نیاز دارد", Toast.LENGTH_LONG).show()
             return
         }
-        try { startActivity(Intent(Settings.ACTION_PRIVATE_DNS_SETTINGS)) }
+        try { startActivity(Intent("android.settings.PRIVATE_DNS_SETTINGS")) }
         catch (_: Exception) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
     }
 
