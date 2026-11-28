@@ -31,7 +31,9 @@ jobs:
             echo "sdkmanager was not found under ANDROID_HOME=$ANDROID_HOME" >&2
             exit 1
           fi
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses
+          set -o pipefail
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Grant execute permission
